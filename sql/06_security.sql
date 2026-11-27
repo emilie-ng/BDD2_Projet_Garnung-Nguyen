@@ -11,7 +11,7 @@ GRANT SELECT ON boutique_en_ligne.ligne_commande TO 'role_gestionnaire';
 GRANT SELECT ON boutique_en_ligne.paiement TO 'role_gestionnaire';
 GRANT SELECT ON boutique_en_ligne.mouvement_stock TO 'role_gestionnaire';
 
---Admin
+-- Admin
 GRANT SELECT, INSERT, UPDATE, DELETE ON boutique_en_ligne.* TO 'role_admin_app';
 
 

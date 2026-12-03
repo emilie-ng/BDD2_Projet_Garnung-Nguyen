@@ -11,11 +11,28 @@
 
 L'objectif est de concevoir une application web en **Java**, connectée à une base de données **MySQL**, permettant de gérer les différentes opérations d'une plateforme e-commerce.
 
-**... (faut dire d'autres trucs mais je sais pas quoi pour le moment)**
+---
+
+## 02 — Installation
+1. MySQL Workbench : exécuter `sql/01` → `sql/07` dans l'ordre (compte root, une seule fois).
+   Pour l'EVENT de rafraîchissement : `SET GLOBAL event_scheduler = ON;`
+2. `mvn compile exec:java` → API sur http://localhost:8080/api
+   (variables optionnelles : `DB_URL`, `PWD_CLIENT`, `PWD_GESTIONNAIRE`, `PWD_ADMIN`, `PORT`)
 
 ---
 
-## 02 — Technologies utilisées
+## 03 — Comptes de test (jamais root, ni le propriétaire verrouillé `boutique_owner`)
+| Rôle | Compte MySQL | Mot de passe |
+|---|---|---|
+| client (= client n°1, Emma Martin) | client1 | 1234 |
+| gestionnaire | gestionnaire1 | 1234 |
+| admin | admin1 | 1234 |
+
+Mot de passe modifiable via la variable `DB_PWD`. Le client est identifié par son compte MySQL (table `identite_sql_client`).
+
+---
+
+## 04 — Technologies utilisées
 
 | Technologie | Utilisation |
 |:---|:---|
@@ -27,7 +44,7 @@ L'objectif est de concevoir une application web en **Java**, connectée à une b
 
 ---
 
-## 03 — Architecture de la base de données
+## 05 — Architecture de la base de données
 
 La base de données **`boutique_en_ligne`** est organisée autour de **8 tables principales**.
 
@@ -38,13 +55,14 @@ La base de données **`boutique_en_ligne`** est organisée autour de **8 tables 
 | `categorie` | Classification des articles |
 | `produit` | Catalogue, prix et stocks |
 | `commande` | Commandes effectuées par les clients |
-| `ligne_commande` | Détails des produits commandés |
+| `concerner` | Détails concernant les produits concernant une commande |
 | `paiement` | Transactions et statuts de paiement |
 | `mouvement_stock` | Historique des entrées et sorties de stock |
+| `identite_sql_client` | Détails d'un compte client |
 
 ---
 
-## 04 — Fonctionnalités du projet
+## 06 — Fonctionnalités du projet
 
 ### Gestion de la boutique
 
@@ -54,11 +72,10 @@ La base de données **`boutique_en_ligne`** est organisée autour de **8 tables 
 - Le suivi des paiements.
 - La gestion des catégories et des produits.
 - La consultation et la mise à jour des stocks.
-- ...
 
 ---
 
-## 05 — Sécurité des données
+## 07 — Sécurité des données
 
 L'objectif était de limiter les accès aux informations selon les responsabilités de chaque utilisateur.
 
@@ -87,7 +104,7 @@ On a donc trouver des "sortes" de solutions alternatives.
 
 ---
 
-## 06 — Organisation du dépôt
+## 08 — Organisation du dépôt
 
 L'arborescence de notre projet est la suivante :
 
@@ -106,19 +123,31 @@ LUNEA/
 │   ├── 06_security.sql
 │   └── 07_tests.sql
 │
-├── app/
-│   └── ...                  # Application Java
+├── src/main
+│   ├── java/lunea
+│   │   ├── CommandeDao.java
+│   │   ├── Db.java
+│   │   ├── Main.java
+│   │   ├── Models.java
+│   │   ├── ProduitDao.java
+│   │   ├── StatsDao.java
+│   │   └── Web.java
+│   └── ressources
+│       └── style.css
+│
+├── pom.xml
 │
 ├── docs/
-│   ├── ...                  # MCD et MLD
-│   └── ...                  # Rapport
+│   ├── rapport.pdf                 
+│   └── ...                  
 │
 └── README.md
+
 ```
 
 ---
 
-## 07 — Équipe
+## 09 — Équipe
 
 <div align="center">
 

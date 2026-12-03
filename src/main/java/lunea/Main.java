@@ -24,7 +24,7 @@ public class Main {
     }
 
     public static void main(String[] args) throws IOException {
-        int port = Integer.parseInt(Db.env("PORT", "8080"));
+        int port = Integer.parseInt(Db.env("PORT", "8081"));
         HttpServer s = HttpServer.create(new InetSocketAddress(port), 0);
         s.createContext("/api", Main::handle);
         s.createContext("/", Web::handle);

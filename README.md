@@ -46,7 +46,7 @@ Mot de passe modifiable via la variable `DB_PWD`. Le client est identifié par s
 
 ## 05 — Architecture de la base de données
 
-La base de données **`boutique_en_ligne`** est organisée autour de **8 tables principales**.
+La base de données **`boutique_en_ligne`** est organisée autour de **9 tables principales**.
 
 | Table | Description |
 |:---|:---|
